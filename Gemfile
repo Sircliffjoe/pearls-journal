@@ -23,7 +23,7 @@ gem "bcrypt", "~> 3.1.7"
 # UI and Styling
 gem "bootstrap", "~> 5.3.3"
 gem "dartsass-rails"
-gem "font-awesome-sass", "~> 6.5.1"
+gem "font-awesome-sass", "~> 6.7.2"
 
 # API Interactions
 gem "faraday"
