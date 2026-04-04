@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  primary_type: MyString
+  secondary_trait: MyString
+  direction_score: 1
+  discipline_score: 1
+  emotional_awareness_score: 1
+  spiritual_alignment_score: 1
+  assessment_taken_at: 2026-04-03 16:03:59
+
+two:
+  user: two
+  primary_type: MyString
+  secondary_trait: MyString
+  direction_score: 1
+  discipline_score: 1
+  emotional_awareness_score: 1
+  spiritual_alignment_score: 1
+  assessment_taken_at: 2026-04-03 16:03:59

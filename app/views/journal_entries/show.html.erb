@@ -1,0 +1,95 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-10">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <%= link_to journal_entries_path, class: "btn btn-link text-decoration-none p-0 text-muted" do %>
+          <i class="fas fa-arrow-left me-2"></i> Back to History
+        <% end %>
+        <% unless @journal_entry.evening_reflection.present? %>
+          <%= link_to "Complete Reflection", edit_journal_entry_path(@journal_entry), class: "btn btn-primary rounded-pill px-4" %>
+        <% end %>
+      </div>
+
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-5">
+        <div class="p-5 bg-white">
+          <div class="row mb-5">
+            <div class="col">
+              <h1 class="display-6 fw-bold mb-1"><%= @journal_entry.entry_date.strftime("%A, %B %d, %Y") %></h1>
+              <div class="badge bg-primary-subtle text-primary rounded-pill"><%= @journal_entry.mindset %> Mindset</div>
+            </div>
+            <div class="col-auto text-end">
+               <div class="h4 mb-0"><%= @journal_entry.emotional_state %></div>
+               <small class="text-muted">Mood</small>
+            </div>
+          </div>
+
+          <div class="row g-5">
+            <div class="col-md-6">
+              <h3 class="h5 fw-bold text-uppercase text-muted mb-4">Morning</h3>
+              <div class="mb-4">
+                <label class="small fw-bold d-block text-primary mb-2">INTENTION</label>
+                <div class="p-3 bg-light rounded-3"><%= @journal_entry.morning_intention %></div>
+              </div>
+              <div class="mb-4">
+                <label class="small fw-bold d-block text-primary mb-2">PRIORITIES</label>
+                <ul class="list-unstyled">
+                  <li><i class="fas fa-check text-muted me-2"></i> <%= @journal_entry.top_priority_1 %></li>
+                  <li><i class="fas fa-check text-muted me-2"></i> <%= @journal_entry.top_priority_2 %></li>
+                  <li><i class="fas fa-check text-muted me-2"></i> <%= @journal_entry.top_priority_3 %></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-6 border-start-md">
+              <h3 class="h5 fw-bold text-uppercase text-muted mb-4">Evening</h3>
+              <% if @journal_entry.evening_reflection.present? %>
+                <div class="mb-4">
+                  <label class="small fw-bold d-block text-success mb-2">REFLECTION</label>
+                  <div class="p-3 bg-light rounded-3"><%= @journal_entry.evening_reflection %></div>
+                </div>
+                <div class="mb-4">
+                  <label class="small fw-bold d-block text-success mb-2">PROMPT: <%= @journal_entry.prompt_template&.title %></label>
+                  <p class="fst-italic">"<%= @journal_entry.prompt_response %>"</p>
+                </div>
+              <% else %>
+                <div class="text-center py-4 bg-light rounded-3">
+                  <p class="text-muted small mb-0">Evening reflection is pending.</p>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        </div>
+
+        <% if @journal_entry.ai_processed_at %>
+          <% insight = @journal_entry.user.ai_insights.find_by(journal_entry: @journal_entry) %>
+          <div class="p-5 bg-light border-top">
+            <h3 class="h5 fw-bold mb-4"><i class="fas fa-magic text-primary me-2"></i> AI Insight</h3>
+            <div class="row g-4">
+              <div class="col-md-12">
+                <p class="lead fw-bold mb-3"><%= insight.summary %></p>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 bg-white rounded-3 shadow-sm h-100">
+                  <label class="small fw-bold text-muted d-block mb-1">PATTERN</label>
+                  <p class="mb-0"><%= insight.recurring_pattern %></p>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="p-3 bg-white rounded-3 shadow-sm h-100">
+                  <label class="small fw-bold text-muted d-block mb-1">SUGGESTION</label>
+                  <p class="mb-0 text-primary"><%= insight.suggestion %></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (min-width: 768px) {
+    .border-start-md { border-left: 1px solid #dee2e6 !important; }
+  }
+</style>

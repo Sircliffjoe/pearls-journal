@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-between align-items-center mb-5">
+  <h1 class="h3 fw-bold mb-0">Journal History</h1>
+  <%= link_to "New Entry", new_journal_entry_path, class: "btn btn-primary rounded-pill px-4" %>
+</div>
+
+<div class="list-group list-group-flush border-0 shadow-sm rounded-4 overflow-hidden">
+  <% @journal_entries.each do |entry| %>
+    <%= link_to entry, class: "list-group-item list-group-item-action p-4 border-0 border-bottom" do %>
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="fw-bold fs-5 mb-1"><%= entry.entry_date.strftime("%B %d, %Y") %></div>
+          <div class="text-muted small"><%= entry.morning_intention.truncate(80) %></div>
+        </div>
+        <div class="text-end">
+          <span class="badge bg-light text-dark rounded-pill mb-1"><%= entry.emotional_state || "Pending" %></span>
+          <% if entry.ai_processed_at %>
+            <div class="text-success small"><i class="fas fa-magic"></i> AI Processed</div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+
+  <% if @journal_entries.empty? %>
+    <div class="text-center py-5">
+      <p class="text-muted">No entries yet. Start your journey today.</p>
+    </div>
+  <% end %>
+</div>

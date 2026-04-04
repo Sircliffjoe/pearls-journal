@@ -1,0 +1,67 @@
+<div class="p-5">
+  <div class="mb-4">
+    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">Step 5 of 5</span>
+    <h2 class="fw-bold">Your First Growth Focus</h2>
+    <p class="text-muted">Choose 3 habits to start your journey with Pearls Journal.</p>
+  </div>
+
+  <%= form_with url: onboarding_path(step: 'goals_habits'), method: :patch, data: { turbo_frame: "onboarding_content" } do |f| %>
+    <div class="row g-3 mb-5">
+      <% [
+        { name: "Daily Journaling", icon: "book", category: "Discipline" },
+        { name: "Morning Reflection", icon: "sun", category: "Focus" },
+        { name: "Evening Gratitude", icon: "moon", category: "Emotional" },
+        { name: "Spiritual Reading", icon: "pray", category: "Faith" },
+        { name: "Deep Focus (1hr)", icon: "brain", category: "Productivity" },
+        { name: "Movement / Exercise", icon: "running", category: "Health" }
+      ].each do |habit| %>
+        <div class="col-md-6">
+          <label class="habit-selection-card d-block h-100" for="habit_<%= habit[:name].parameterize %>">
+            <input class="habit-checkbox visually-hidden" type="checkbox" name="habits[]" value="<%= habit[:name] %>" id="habit_<%= habit[:name].parameterize %>">
+            <div class="card h-100 border border-2 border-transparent shadow-sm p-3 transition-all pointer">
+              <div class="d-flex align-items-center">
+                <div class="habit-icon-circle bg-light me-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 12px;">
+                  <i class="fas fa-<%= habit[:icon] %> text-primary fs-5"></i>
+                </div>
+                <div>
+                  <div class="fw-bold mb-0"><%= habit[:name] %></div>
+                  <small class="text-muted"><%= habit[:category] %></small>
+                </div>
+                <div class="ms-auto check-indicator opacity-0">
+                  <i class="fas fa-check-circle text-success fs-4"></i>
+                </div>
+              </div>
+            </div>
+          </label>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="p-4 bg-primary-subtle rounded-4 mb-5">
+      <h4 class="h6 fw-bold mb-3">Set a 30-Day Goal</h4>
+      <%= f.text_field :initial_goal, class: "form-control border-0 bg-white rounded-3", placeholder: "e.g. Complete 20 journal entries this month" %>
+    </div>
+
+    <div class="d-grid mt-5">
+      <%= f.submit "Complete Onboarding", class: "btn btn-primary btn-lg py-3 fw-bold rounded-pill border-0 shadow-sm" %>
+    </div>
+  <% end %>
+</div>
+
+<style>
+  .habit-selection-card { cursor: pointer; }
+  .habit-checkbox:checked + .card {
+    border-color: var(--pearl-teal) !important;
+    background-color: #f0f7f7 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+  }
+  .habit-checkbox:checked + .card .check-indicator {
+    opacity: 1 !important;
+  }
+  .habit-checkbox:checked + .card .habit-icon-circle {
+    background-color: white !important;
+  }
+  .pointer { cursor: pointer; }
+  .transition-all { transition: all 0.2s ease-in-out; }
+</style>

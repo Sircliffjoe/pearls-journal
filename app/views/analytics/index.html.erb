@@ -1,0 +1,100 @@
+<div class="d-flex justify-content-between align-items-center mb-5">
+  <h1 class="h3 fw-bold mb-0">Growth Analytics</h1>
+  <div class="text-muted">Last 30 Days</div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+      <h2 class="h5 fw-bold mb-4">Weekly Growth Scores</h2>
+      <canvas id="growthChart" height="150"></canvas>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <h2 class="h5 fw-bold mb-4">Habit Consistency (Last 7 Days)</h2>
+      <div class="table-responsive">
+        <table class="table table-borderless">
+          <thead>
+            <tr>
+              <th>Habit</th>
+              <% @last_7_days.each do |date| %>
+                <th class="text-center small"><%= date.strftime("%a") %></th>
+              <% end %>
+            </tr>
+          </thead>
+          <tbody>
+            <% @habit_data.each do |habit| %>
+              <tr>
+                <td class="fw-bold"><%= habit[:name] %></td>
+                <% habit[:data].each do |completed| %>
+                  <td class="text-center">
+                    <i class="fas fa-circle <%= completed == 1 ? 'text-success' : 'text-light' %>"></i>
+                  </td>
+                <% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-primary text-white mb-4">
+      <h3 class="h6 fw-bold text-uppercase opacity-75 mb-3">Overall Discipline</h3>
+      <div class="display-4 fw-bold mb-0">
+        <%= @discipline_scores.last || 0 %><small class="h6">/10</small>
+      </div>
+      <p class="small mb-0 mt-2">Based on your latest weekly review.</p>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4 p-4">
+      <h2 class="h5 fw-bold mb-4">Top Themes</h2>
+      <% @user.ai_insights.last(5).each do |insight| %>
+        <div class="mb-3 p-3 bg-light rounded-3">
+          <small class="text-primary fw-bold text-uppercase d-block mb-1"><%= insight.journal_entry.entry_date.strftime("%b %d") %></small>
+          <p class="small text-muted mb-0"><%= insight.recurring_pattern %></p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import Chart from "chart.js/auto";
+
+  const ctx = document.getElementById('growthChart');
+  if (ctx) {
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: <%= raw @weekly_labels.to_json %>,
+        datasets: [
+          {
+            label: 'Discipline',
+            data: <%= raw @discipline_scores.to_json %>,
+            borderColor: '#6366f1',
+            tension: 0.3,
+            fill: false
+          },
+          {
+            label: 'Clarity',
+            data: <%= raw @clarity_scores.to_json %>,
+            borderColor: '#a855f7',
+            tension: 0.3,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true, max: 10 }
+        }
+      }
+    });
+  }
+</script>

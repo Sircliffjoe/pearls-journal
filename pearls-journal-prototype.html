@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearls Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F9F5EE;
+    --ivory: #FAF7F2;
+    --teal: #1D5C63;
+    --teal-light: #2A7A83;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --blush: #E8C4B8;
+    --charcoal: #2C2C2C;
+    --charcoal-soft: #4A4A4A;
+    --muted: #9A8F86;
+    --pearl: #F0EBE3;
+    --pearl-dark: #D9D0C4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  /* ── SPLASH ── */
+  #splash {
+    background: var(--charcoal);
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #splash::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    border-radius: 50%;
+    animation: glow 4s ease-in-out infinite alternate;
+  }
+
+  #splash::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(29,92,99,0.2) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+    border-radius: 50%;
+    animation: glow 4s ease-in-out 2s infinite alternate;
+  }
+
+  @keyframes glow { from { opacity: 0.5; transform: scale(1); } to { opacity: 1; transform: scale(1.1); } }
+
+  .splash-inner {
+    text-align: center;
+    z-index: 1;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  .pearl-icon {
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at 35% 35%, #fff8ee, var(--gold-light), var(--gold));
+    border-radius: 50%;
+    margin: 0 auto 32px;
+    box-shadow: 0 0 60px rgba(201,168,76,0.4), inset 0 2px 8px rgba(255,255,255,0.6);
+    animation: pearlPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes pearlPulse {
+    0%, 100% { box-shadow: 0 0 40px rgba(201,168,76,0.3), inset 0 2px 8px rgba(255,255,255,0.6); }
+    50% { box-shadow: 0 0 80px rgba(201,168,76,0.6), inset 0 2px 8px rgba(255,255,255,0.8); }
+  }
+
+  .splash-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 4px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .splash-title span { color: var(--gold-light); }
+
+  .splash-sub {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 60px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--charcoal);
+    border: none;
+    padding: 16px 48px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.4); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 14px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 12px;
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── ONBOARDING ── */
+  #onboarding {
+    background: var(--ivory);
+    padding: 60px 32px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .onboard-inner { max-width: 420px; width: 100%; }
+
+  .step-indicator {
+    display: flex; gap: 8px; margin-bottom: 48px;
+  }
+
+  .step-dot {
+    height: 3px; flex: 1;
+    background: var(--pearl-dark);
+    border-radius: 2px;
+    transition: background 0.4s ease;
+  }
+
+  .step-dot.active { background: var(--gold); }
+  .step-dot.done { background: var(--teal); }
+
+  .onboard-step { display: none; animation: fadeUp 0.5s ease forwards; }
+  .onboard-step.active { display: block; }
+
+  .onboard-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .onboard-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+
+  .onboard-title em { font-style: italic; color: var(--teal); }
+
+  .input-field {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--pearl-dark);
+    background: transparent;
+    padding: 12px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 300;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.3s ease;
+    margin-bottom: 40px;
+  }
+
+  .input-field:focus { border-color: var(--teal); }
+  .input-field::placeholder { color: var(--pearl-dark); }
+
+  .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 40px; }
+
+  .choice-card {
+    border: 1.5px solid var(--pearl-dark);
+    border-radius: 4px;
+    padding: 20px 16px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background: white;
+  }
+
+  .choice-card:hover { border-color: var(--teal-light); background: rgba(29,92,99,0.03); }
+  .choice-card.selected { border-color: var(--teal); background: rgba(29,92,99,0.06); }
+
+  .choice-icon { font-size: 24px; margin-bottom: 8px; }
+
+  .choice-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+    line-height: 1.3;
+  }
+
+  /* ── HOME ── */
+  #home { background: var(--ivory); }
+
+  .home-header {
+    background: var(--charcoal);
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .home-header::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    top: -40px; right: -40px;
+    border-radius: 50%;
+  }
+
+  .greeting-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .greeting-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    margin-top: 12px;
+  }
+
+  .streak-text { font-size: 12px; color: var(--gold-light); letter-spacing: 1px; }
+
+  .home-content { padding: 28px 24px; flex: 1; overflow-y: auto; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* Today's Prompt Card */
+  .prompt-card {
+    background: white;
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--teal);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .prompt-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+
+  .prompt-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+
+  .prompt-action {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* Pearl Insight */
+  .insight-card {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #3a3a3a 100%);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+
+  .insight-card:hover { transform: translateY(-2px); }
+
+  .insight-card::before {
+    content: '';
+    position: absolute;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(201,168,76,0.2) 0%, transparent 70%);
+    top: -20px; right: -20px;
+    border-radius: 50%;
+  }
+
+  .insight-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+  }
+
+  .insight-pearl { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; }
+
+  .insight-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  /* Habit Row */
+  .habits-card {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+  }
+
+  .habits-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+
+  .habit-row { display: flex; align-items: center; margin-bottom: 16px; gap: 12px; }
+
+  .habit-name { font-size: 14px; color: var(--charcoal-soft); flex: 1; }
+
+  .habit-dots { display: flex; gap: 6px; }
+
+  .habit-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1.5px solid var(--pearl-dark);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .habit-dot.done { background: var(--teal); border-color: var(--teal); }
+  .habit-dot.today { border-color: var(--gold); animation: dotPulse 2s infinite; }
+
+  @keyframes dotPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); } 50% { box-shadow: 0 0 0 4px rgba(201,168,76,0); } }
+
+  /* Goal card */
+  .goal-card {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .goal-card:hover { transform: translateY(-1px); }
+
+  .goal-title { font-size: 15px; font-weight: 500; color: var(--charcoal); margin-bottom: 12px; }
+
+  .goal-bar-bg { height: 4px; background: var(--pearl); border-radius: 2px; margin-bottom: 8px; overflow: hidden; }
+
+  .goal-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--teal-light));
+    border-radius: 2px;
+    transition: width 1.5s ease;
+  }
+
+  .goal-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+  /* ── ENTRY ── */
+  #entry { background: var(--ivory); }
+
+  .entry-header {
+    padding: 24px 24px 16px;
+    border-bottom: 1px solid var(--pearl);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .back-btn {
+    background: none; border: none;
+    font-size: 20px; cursor: pointer;
+    color: var(--charcoal-soft);
+    padding: 4px;
+  }
+
+  .entry-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--charcoal);
+    flex: 1;
+  }
+
+  .save-btn {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .save-btn:hover { background: var(--teal-light); }
+
+  .entry-content { padding: 28px 24px; flex: 1; overflow-y: auto; }
+
+  .mood-row { display: flex; gap: 16px; margin-bottom: 32px; }
+
+  .mood-btn {
+    flex: 1; padding: 12px; text-align: center;
+    border: 1.5px solid var(--pearl-dark); border-radius: 4px;
+    cursor: pointer; transition: all 0.2s; font-size: 20px;
+    background: white;
+  }
+
+  .mood-btn.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .entry-prompt-box {
+    background: rgba(29,92,99,0.05);
+    border-left: 3px solid var(--teal);
+    padding: 16px 20px;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 20px;
+  }
+
+  .entry-prompt-q {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--teal);
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .entry-textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.8;
+    outline: none;
+    resize: none;
+    min-height: 220px;
+    margin-bottom: 20px;
+  }
+
+  .entry-textarea::placeholder { color: var(--pearl-dark); font-style: italic; }
+
+  .pearl-summary-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+
+  .pearl-summary-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid var(--pearl-dark);
+    background: transparent;
+    padding: 10px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.3s;
+    font-style: italic;
+  }
+
+  .pearl-summary-input:focus { border-color: var(--gold); }
+  .pearl-summary-input::placeholder { color: var(--pearl-dark); }
+
+  /* ── INSIGHT ── */
+  #insight-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  #insight-modal.open { display: flex; }
+
+  .insight-sheet {
+    background: var(--charcoal);
+    border-radius: 16px 16px 0 0;
+    padding: 40px 32px 48px;
+    max-width: 500px;
+    width: 100%;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+  .insight-sheet-handle { width: 40px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; margin: 0 auto 32px; }
+
+  .insight-sheet-badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 20px;
+  }
+
+  .insight-sheet-pearl {
+    width: 24px; height: 24px;
+    background: radial-gradient(circle at 35% 35%, #fff8ee, var(--gold-light), var(--gold));
+    border-radius: 50%;
+    box-shadow: 0 0 16px rgba(201,168,76,0.4);
+  }
+
+  .insight-sheet-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .insight-sheet-meta { font-size: 12px; color: var(--muted); line-height: 1.6; margin-bottom: 32px; }
+
+  .close-sheet {
+    background: rgba(255,255,255,0.08);
+    border: none; border-radius: 2px;
+    color: var(--cream); font-size: 12px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 14px 28px; cursor: pointer;
+    width: 100%; transition: background 0.2s;
+  }
+
+  .close-sheet:hover { background: rgba(255,255,255,0.12); }
+
+  /* ── NAV ── */
+  .nav-bar {
+    display: flex;
+    background: white;
+    border-top: 1px solid var(--pearl);
+    padding: 12px 0 8px;
+  }
+
+  .nav-item {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+    cursor: pointer; transition: all 0.2s;
+    background: none; border: none;
+  }
+
+  .nav-icon { font-size: 20px; }
+
+  .nav-label {
+    font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--muted); transition: color 0.2s;
+  }
+
+  .nav-item.active .nav-label { color: var(--teal); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SAVED TOAST ── */
+  .toast {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--teal); color: white;
+    padding: 14px 28px; border-radius: 40px;
+    font-size: 13px; letter-spacing: 1px;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 200;
+    white-space: nowrap;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Pearl drop celebration */
+  .pearl-drop-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0.85);
+    align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+
+  .pearl-drop-overlay.show { display: flex; animation: fadeIn 0.4s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .big-pearl {
+    width: 120px; height: 120px;
+    background: radial-gradient(circle at 35% 30%, #fffdf5, var(--gold-light) 40%, var(--gold) 80%);
+    border-radius: 50%;
+    margin-bottom: 32px;
+    box-shadow: 0 0 80px rgba(201,168,76,0.6), 0 0 160px rgba(201,168,76,0.2);
+    animation: pearlDrop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes pearlDrop { from { transform: scale(0) translateY(-40px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+  .pearl-drop-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    color: var(--cream); margin-bottom: 12px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .pearl-drop-sub {
+    font-size: 13px; color: var(--muted); letter-spacing: 1px;
+    animation: fadeUp 0.6s 0.5s ease both;
+    margin-bottom: 40px;
+  }
+
+  .pearl-drop-close {
+    background: none; border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cream); padding: 14px 40px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px;
+    animation: fadeUp 0.6s 0.7s ease both;
+    transition: border-color 0.2s;
+  }
+
+  .pearl-drop-close:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Responsive mobile sizing */
+  @media (max-width: 480px) {
+    .splash-title { font-size: 40px; }
+    .home-content { padding: 20px 16px; }
+    .entry-content { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash" class="screen active">
+  <div class="splash-inner">
+    <div class="pearl-icon"></div>
+    <div class="splash-title">Pearls <span>Journal</span></div>
+    <div class="splash-sub">A mirror that remembers</div>
+    <button class="btn-primary" onclick="goTo('onboarding')">Begin Your Journey</button>
+    <button class="btn-ghost" onclick="skipToHome()">I already have a journal</button>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboarding" class="screen">
+  <div class="onboard-inner">
+    <div class="step-indicator">
+      <div class="step-dot active" id="dot-0"></div>
+      <div class="step-dot" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="onboard-step active" id="step-0">
+      <div class="onboard-label">Step 1 of 3</div>
+      <div class="onboard-title">What shall I <em>call</em> you?</div>
+      <input type="text" class="input-field" id="name-input" placeholder="Your name..." autocomplete="off">
+      <button class="btn-primary" onclick="nextStep(1)">Continue →</button>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="onboard-step" id="step-1">
+      <div class="onboard-label">Step 2 of 3</div>
+      <div class="onboard-title">What are you here to <em>grow</em>?</div>
+      <div class="choice-grid" id="focus-grid">
+        <div class="choice-card" onclick="selectChoice(this, 'focus')">
+          <div class="choice-icon">🧘</div>
+          <div class="choice-label">Inner peace & mindfulness</div>
+        </div>
+        <div class="choice-card" onclick="selectChoice(this, 'focus')">
+          <div class="choice-icon">🎯</div>
+          <div class="choice-label">Goals & productivity</div>
+        </div>
+        <div class="choice-card" onclick="selectChoice(this, 'focus')">
+          <div class="choice-icon">💛</div>
+          <div class="choice-label">Emotional wellbeing</div>
+        </div>
+        <div class="choice-card" onclick="selectChoice(this, 'focus')">
+          <div class="choice-icon">🌱</div>
+          <div class="choice-label">Habits & self-discipline</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="nextStep(2)">Continue →</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="onboard-step" id="step-2">
+      <div class="onboard-label">Step 3 of 3</div>
+      <div class="onboard-title">Set your <em>first</em> intention</div>
+      <input type="text" class="input-field" id="goal-input" placeholder="I want to..." autocomplete="off">
+      <button class="btn-primary" onclick="finishOnboarding()">Open My Journal ✦</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="screen">
+  <div class="home-header">
+    <div class="greeting-label">Good morning</div>
+    <div class="greeting-name" id="home-name">Sophia</div>
+    <div class="streak-badge">
+      <span style="font-size:14px">✦</span>
+      <span class="streak-text" id="streak-text">7-day streak</span>
+    </div>
+  </div>
+
+  <div class="home-content">
+    <!-- Today's Prompt -->
+    <div class="section-label">Today's Prompt</div>
+    <div class="prompt-card" onclick="goTo('entry')">
+      <div class="prompt-text" id="daily-prompt">"What small thing today asked more of you than you expected?"</div>
+      <div class="prompt-action">Write today's entry →</div>
+    </div>
+
+    <!-- Pearl Insight -->
+    <div class="section-label">Pearl Insight</div>
+    <div class="insight-card" onclick="openInsight()">
+      <div class="insight-badge"><div class="insight-pearl"></div> Your latest reflection</div>
+      <div class="insight-text">"You tend to feel most grounded on mornings when you name something you're grateful for — you've done this 9 times in the past two weeks."</div>
+    </div>
+
+    <!-- Habits -->
+    <div class="section-label">This Week's Habits</div>
+    <div class="habits-card">
+      <div class="habits-header">
+        <span style="font-size:13px;font-weight:500;color:var(--charcoal)">Habit Tracker</span>
+        <span style="font-size:11px;color:var(--muted);letter-spacing:1px">M T W T F S S</span>
+      </div>
+      <div class="habit-row">
+        <div class="habit-name">Morning pages</div>
+        <div class="habit-dots">
+          <div class="habit-dot done"></div><div class="habit-dot done"></div><div class="habit-dot done"></div>
+          <div class="habit-dot done"></div><div class="habit-dot today" onclick="toggleHabit(this)"></div>
+          <div class="habit-dot"></div><div class="habit-dot"></div>
+        </div>
+      </div>
+      <div class="habit-row">
+        <div class="habit-name">Move my body</div>
+        <div class="habit-dots">
+          <div class="habit-dot done"></div><div class="habit-dot"></div><div class="habit-dot done"></div>
+          <div class="habit-dot done"></div><div class="habit-dot today" onclick="toggleHabit(this)"></div>
+          <div class="habit-dot"></div><div class="habit-dot"></div>
+        </div>
+      </div>
+      <div class="habit-row">
+        <div class="habit-name">No phone before 9am</div>
+        <div class="habit-dots">
+          <div class="habit-dot done"></div><div class="habit-dot done"></div><div class="habit-dot"></div>
+          <div class="habit-dot done"></div><div class="habit-dot today" onclick="toggleHabit(this)"></div>
+          <div class="habit-dot"></div><div class="habit-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Goal -->
+    <div class="section-label">Current Goal</div>
+    <div class="goal-card" onclick="showPearlDrop()">
+      <div class="goal-title" id="goal-display">Feel less anxious about my mornings</div>
+      <div class="goal-bar-bg"><div class="goal-bar-fill" id="goal-bar" style="width:0%"></div></div>
+      <div class="goal-meta">
+        <span>62% progress</span>
+        <span>18 days in</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-bar">
+    <button class="nav-item active" onclick="goTo('home')"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+    <button class="nav-item" onclick="goTo('entry')"><span class="nav-icon">✍️</span><span class="nav-label">Write</span></button>
+    <button class="nav-item"><span class="nav-icon">✦</span><span class="nav-label">Pearls</span></button>
+    <button class="nav-item"><span class="nav-icon">📊</span><span class="nav-label">Growth</span></button>
+  </nav>
+</div>
+
+<!-- ENTRY -->
+<div id="entry" class="screen">
+  <div class="entry-header">
+    <button class="back-btn" onclick="goTo('home')">←</button>
+    <div class="entry-date" id="entry-date">Thursday, 26 March</div>
+    <button class="save-btn" onclick="saveEntry()">Save</button>
+  </div>
+
+  <div class="entry-content">
+    <div class="section-label" style="margin-bottom:12px">How are you feeling?</div>
+    <div class="mood-row">
+      <button class="mood-btn" onclick="selectMood(this)">😔</button>
+      <button class="mood-btn" onclick="selectMood(this)">😐</button>
+      <button class="mood-btn" onclick="selectMood(this)">🙂</button>
+      <button class="mood-btn" onclick="selectMood(this)">😊</button>
+      <button class="mood-btn" onclick="selectMood(this)">✨</button>
+    </div>
+
+    <div class="entry-prompt-box">
+      <div class="entry-prompt-q" id="entry-prompt-text">"What small thing today asked more of you than you expected?"</div>
+    </div>
+
+    <textarea class="entry-textarea" placeholder="Let your thoughts flow freely..." id="journal-entry"></textarea>
+
+    <div class="pearl-summary-label">Today's Pearl</div>
+    <input class="pearl-summary-input" placeholder="Summarise today in one sentence..." id="pearl-summary">
+  </div>
+</div>
+
+<!-- INSIGHT MODAL -->
+<div id="insight-modal">
+  <div class="insight-sheet">
+    <div class="insight-sheet-handle"></div>
+    <div class="insight-sheet-badge">
+      <div class="insight-sheet-pearl"></div>
+      Pearl Insight · Week 3
+    </div>
+    <div class="insight-sheet-text">
+      "You tend to feel most grounded on mornings when you name something you're grateful for — you've done this 9 times in the past two weeks."
+    </div>
+    <div class="insight-sheet-meta">
+      This pattern emerged from 14 entries. Your journal has also noticed that your mood tends to lift on days when you mention spending time outdoors or away from screens.
+    </div>
+    <button class="close-sheet" onclick="closeInsight()">Close Reflection</button>
+  </div>
+</div>
+
+<!-- PEARL DROP CELEBRATION -->
+<div class="pearl-drop-overlay" id="pearl-drop">
+  <div class="big-pearl"></div>
+  <div class="pearl-drop-title">Pearl Milestone ✦</div>
+  <div class="pearl-drop-sub">You've reached 62% of your goal.<br>Your consistency is becoming a pearl.</div>
+  <button class="pearl-drop-close" onclick="closePearlDrop()">Carry it forward</button>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✦ Entry saved to your journal</div>
+
+<script>
+  let userName = 'Sophia';
+  let currentStep = 0;
+
+  const prompts = [
+    '"What small thing today asked more of you than you expected?"',
+    '"Where did you feel most like yourself today?"',
+    '"What would you tell your past self from one month ago?"',
+    '"What are you quietly proud of this week?"',
+    '"When did you feel most calm today — and what created that?"'
+  ];
+
+  function goTo(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+    if (screenId === 'home') animateGoalBar();
+    if (screenId === 'entry') {
+      const p = prompts[Math.floor(Math.random() * prompts.length)];
+      document.getElementById('entry-prompt-text').textContent = p;
+      document.getElementById('daily-prompt').textContent = p;
+    }
+  }
+
+  function skipToHome() {
+    goTo('home');
+    setTimeout(animateGoalBar, 400);
+  }
+
+  function animateGoalBar() {
+    setTimeout(() => {
+      document.getElementById('goal-bar').style.width = '62%';
+    }, 300);
+  }
+
+  function nextStep(n) {
+    document.getElementById('step-' + currentStep).classList.remove('active');
+    document.getElementById('dot-' + currentStep).classList.remove('active');
+    document.getElementById('dot-' + currentStep).classList.add('done');
+    currentStep = n;
+    document.getElementById('step-' + n).classList.add('active');
+    document.getElementById('dot-' + n).classList.add('active');
+  }
+
+  function selectChoice(el, group) {
+    el.closest('.choice-grid').querySelectorAll('.choice-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function finishOnboarding() {
+    const nameInput = document.getElementById('name-input').value.trim();
+    const goalInput = document.getElementById('goal-input').value.trim();
+    if (nameInput) {
+      userName = nameInput;
+      document.getElementById('home-name').textContent = userName;
+    }
+    if (goalInput) {
+      document.getElementById('goal-display').textContent = goalInput;
+    }
+    goTo('home');
+    setTimeout(animateGoalBar, 400);
+  }
+
+  function selectMood(el) {
+    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function toggleHabit(el) {
+    el.classList.toggle('done');
+    el.classList.remove('today');
+  }
+
+  function saveEntry() {
+    showToast('✦ Entry saved to your journal');
+    setTimeout(() => goTo('home'), 1200);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function openInsight() {
+    document.getElementById('insight-modal').classList.add('open');
+  }
+
+  function closeInsight() {
+    document.getElementById('insight-modal').classList.remove('open');
+  }
+
+  function showPearlDrop() {
+    document.getElementById('pearl-drop').classList.add('show');
+  }
+
+  function closePearlDrop() {
+    document.getElementById('pearl-drop').classList.remove('show');
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('insight-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeInsight();
+  });
+
+  // Set today's date
+  const today = new Date();
+  const opts = { weekday: 'long', day: 'numeric', month: 'long' };
+  document.getElementById('entry-date').textContent = today.toLocaleDateString('en-GB', opts);
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<div class="row mb-5 align-items-center">
+  <div class="col-auto">
+    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center shadow-sm" style="width: 64px; height: 64px; font-size: 24px; font-family: 'Outfit';">
+      <%= @user.full_name.to_s[0] %>
+    </div>
+  </div>
+  <div class="col">
+    <h1 class="h3 fw-bold mb-0">Welcome back, <%= @user.full_name %></h1>
+    <p class="text-muted mb-0"><%= Date.current.strftime("%A, %B %d, %Y") %></p>
+  </div>
+  <div class="col-auto text-end">
+    <div class="badge bg-white text-primary rounded-pill px-4 py-2 border shadow-sm">
+      <i class="fas fa-gem me-2"></i> Type: <%= @identity_profile&.primary_type || "Assessment Pending" %>
+    </div>
+  </div>
+</div>
+<div class="row g-4 mb-4">
+  <div class="col-lg-12">
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden" style="background: linear-gradient(135deg, var(--pearl-teal) 0%, #2d5a5a 100%);">
+      <div class="card-body p-4 d-flex align-items-center justify-content-between text-white">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="fas fa-qrcode me-2 text-accent"></i> Physical Journal Sync</h4>
+          <p class="mb-0 opacity-75">Connect your tactile memories. Scan your "Pearl Code" to link today's written entries.</p>
+        </div>
+        <button class="btn btn-accent rounded-pill px-5 fw-bold shadow-sm text-dark">
+          <i class="fas fa-camera me-2"></i> Scan Now
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<% if @latest_insight %>
+  <div class="row g-4 mb-4">
+    <div class="col-lg-12">
+      <div class="card border-0 shadow-sm rounded-4 p-4" style="background-color: var(--pearl-ivory); border-left: 5px solid var(--pearl-gold) !important;">
+        <div class="d-flex align-items-center mb-3">
+          <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 me-3">
+            <i class="fas fa-magic"></i>
+          </div>
+          <h2 class="h5 fw-bold mb-0">Pearl Reflection</h2>
+          <span class="ms-auto badge bg-white text-muted border rounded-pill px-3 py-2"><%= @latest_insight.created_at.strftime("%b %d") %></span>
+        </div>
+        <p class="lead fw-bold text-dark mb-3">"<%= @latest_insight.summary %>"</p>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="p-3 bg-white rounded-3 shadow-sm h-100">
+              <label class="small fw-bold text-muted d-block mb-1">PATTERN</label>
+              <p class="mb-0 small"><%= @latest_insight.recurring_pattern %></p>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="p-3 bg-white rounded-3 shadow-sm h-100">
+              <label class="small fw-bold text-muted d-block mb-1">TOMORROW'S FOCUS</label>
+              <p class="mb-0 small text-primary fw-medium"><%= @latest_insight.suggestion %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<div class="row g-4">
+  <!-- Journaling Section -->
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h5 fw-bold mb-0"><i class="fas fa-book-open me-2 text-primary"></i> Daily Journal</h2>
+        <% if @today_entry %>
+          <%= link_to journal_entry_path(@today_entry), class: "btn btn-sm btn-outline-primary rounded-pill px-3" do %>
+            <i class="fas fa-eye me-1"></i> View Entry
+          <% end %>
+        <% else %>
+          <%= link_to new_journal_entry_path, class: "btn btn-sm btn-primary rounded-pill px-4 shadow-sm" do %>
+            <i class="fas fa-plus me-1"></i> Start Today's Entry
+          <% end %>
+        <% end %>
+      </div>
+
+      <% if @today_entry %>
+        <div class="mb-4">
+          <label class="small text-muted fw-bold text-uppercase d-block mb-2 tracking-wider">Morning Intention</label>
+          <div class="p-3 bg-light rounded-3 border-start border-primary border-4">
+             <p class="fst-italic mb-0">"<%= @today_entry.morning_intention %>"</p>
+          </div>
+        </div>
+        <div>
+          <label class="small text-muted fw-bold text-uppercase d-block mb-2 tracking-wider">Top Priorities</label>
+          <div class="list-group list-group-flush border-0">
+            <% [@today_entry.top_priority_1, @today_entry.top_priority_2, @today_entry.top_priority_3].compact_blank.each do |priority| %>
+              <div class="list-group-item bg-transparent px-0 border-0 py-1">
+                <i class="fas fa-check-circle text-success me-2"></i> <%= priority %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% else %>
+        <div class="text-center py-5 bg-light rounded-3">
+          <div class="display-6 text-muted opacity-25 mb-3"><i class="fas fa-pen-fancy"></i></div>
+          <p class="text-muted mb-2">You haven't checked in for today yet.</p>
+          <p class="small text-muted mb-0">A quick 2-minute morning intention sets the foundation for a disciplined day.</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Habits Section -->
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-white">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h5 fw-bold mb-0"><i class="fas fa-bolt me-2 text-accent"></i> Daily Habits</h2>
+        <%= link_to habits_path, class: "btn btn-sm btn-link text-decoration-none text-muted p-0" do %>
+          Manage <i class="fas fa-chevron-right ms-1 small"></i>
+        <% end %>
+      </div>
+
+      <div class="list-group list-group-flush border-0">
+        <% @habits.each do |habit| %>
+          <div id="habit_<%= habit.id %>" class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0 border-bottom">
+            <div class="d-flex align-items-center">
+              <div class="habit-icon me-3 bg-light rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                <i class="fas fa-<%= habit.category == 'Spiritual' ? 'pray' : 'seedling' %> text-muted small"></i>
+              </div>
+              <div>
+                <div class="fw-bold mb-0 small"><%= habit.name %></div>
+                <small class="text-muted" style="font-size: 0.7rem;"><%= habit.category %></small>
+              </div>
+            </div>
+            <%= button_to toggle_habit_path(habit), method: :patch, class: "btn btn-link p-0 text-decoration-none" do %>
+              <i class="fa-2x <%= @habit_logs[habit.id]&.completed ? 'fas fa-check-circle text-success' : 'far fa-circle text-muted' %>" style="font-size: 1.5rem;"></i>
+            <% end %>
+          </div>
+        <% end %>
+        <% if @habits.empty? %>
+          <p class="text-muted small py-4 text-center">No habits tracked yet. <%= link_to "Add one", new_habit_path %></p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goals Section -->
+  <div class="col-12">
+    <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h5 fw-bold mb-0"><i class="fas fa-bullseye me-2 text-danger"></i> Active Goals</h2>
+        <%= link_to goals_path, class: "btn btn-sm btn-outline-secondary rounded-pill px-3" do %>
+           View All
+        <% end %>
+      </div>
+
+      <div class="row g-4">
+        <% @active_goals.each do |goal| %>
+          <div class="col-md-4">
+            <div class="p-4 bg-light rounded-4 h-100 border-0">
+              <div class="d-flex justify-content-between mb-3 align-items-center">
+                <span class="badge bg-white text-muted border py-2 px-3 fw-normal"><%= goal.category %></span>
+                <small class="text-muted fw-bold small"><%= goal.target_date.strftime("%b %d") %></small>
+              </div>
+              <h3 class="h6 fw-bold mb-4"><%= goal.title %></h3>
+              <div class="d-flex justify-content-between mb-2">
+                <small class="text-muted small">Progress</small>
+                <small class="fw-bold small"><%= goal.progress_percentage || 0 %>%</small>
+              </div>
+              <div class="progress bg-white" style="height: 6px;">
+                <div class="progress-bar rounded-pill" role="progressbar" style="width: <%= goal.progress_percentage || 0 %>%;" aria-valuenow="<%= goal.progress_percentage || 0 %>" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <% if @active_goals.empty? %>
+          <div class="col-12 text-center py-5">
+            <div class="display-6 text-muted opacity-25 mb-3"><i class="fas fa-mountain"></i></div>
+            <p class="text-muted mb-0 small">No active goals. Time to dream big!</p>
+            <%= link_to "Set Your First Goal", new_goal_path, class: "btn btn-link text-decoration-none small fw-bold" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

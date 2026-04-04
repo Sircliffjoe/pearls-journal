@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  month_date: 2026-04-03
+  starting_state: MyText
+  current_state: MyText
+  biggest_lesson: MyText
+  next_month_change: MyText
+  proud_of: MyText
+  avoided: MyText
+  mindset_shift: MyText
+
+two:
+  user: two
+  month_date: 2026-04-03
+  starting_state: MyText
+  current_state: MyText
+  biggest_lesson: MyText
+  next_month_change: MyText
+  proud_of: MyText
+  avoided: MyText
+  mindset_shift: MyText

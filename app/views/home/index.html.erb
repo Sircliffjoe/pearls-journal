@@ -1,0 +1,147 @@
+<section class="hero-section text-center">
+  <div class="container px-xl-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h6 class="text-primary fw-bold text-uppercase tracking-widest mb-3" style="font-size: 0.8rem; letter-spacing: 0.1em;">A Mirror that Remembers</h6>
+        <h1 class="display-3 fw-bold mb-4" style="color: var(--pearl-teal);">Your life, captured beautifully <br/> on paper and in pixels.</h1>
+        <p class="lead text-muted mb-5 px-lg-5">Pearls Journal is the world's first self-aware guided journal. Combine the tactile magic of physical reflection with an intelligent digital companion that grows smarter the more you use it.</p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+          <%= link_to "Get Started Free", new_registration_path, class: "btn btn-primary btn-lg rounded-pill px-5" %>
+          <%= link_to "Learn How it Works", features_static_pages_path, class: "btn btn-outline-dark btn-lg rounded-pill px-5" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Grid -->
+<section class="py-5 mb-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="h1 fw-bold">Built for deep reflection</h2>
+      <p class="text-muted">Everything you need to master your inner world.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper bg-primary bg-opacity-10 text-primary">
+            <i class="fas fa-magic"></i>
+          </div>
+          <h4 class="fw-bold">AI Insights</h4>
+          <p class="text-muted">Our AI analyzes your entries to find emotional patterns and growth opportunities you might miss.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper bg-success bg-opacity-10 text-success">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h4 class="fw-bold">Habit Tracking</h4>
+          <p class="text-muted">Align your daily actions with your purpose using our integrated, visual habit tracking system.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-card">
+          <div class="feature-icon-wrapper bg-info bg-opacity-10 text-info">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h4 class="fw-bold">Goal Architecture</h4>
+          <p class="text-muted">Break down your biggest dreams into 30, 60, and 90-day actionable milestones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Device Section -->
+<section class="py-5 bg-white rounded-5 mb-5 hero-gradient">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h2 class="display-5 fw-bold mb-4" style="color: var(--pearl-teal);">Touch the paper, <br/> unlock the insight</h2>
+        <p class="lead text-muted mb-4">Every page of our premium physical journal contains a subtle **Pearl Code**. Scan it to sync your handwriting with your AI mirror, unlocking patterns in your emotional landscape that you might have missed.</p>
+        <div class="benefit-item">
+          <div class="icon"><i class="fas fa-desktop"></i></div>
+          <div>
+            <h5 class="fw-bold mb-1">Desktop App</h5>
+            <p class="text-muted small">Perfect for long-form writing and deep weekly reflections.</p>
+          </div>
+        </div>
+        <div class="benefit-item">
+          <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+          <div>
+            <h5 class="fw-bold mb-1">Mobile Optimized</h5>
+            <p class="text-muted small">Quickly log habit completions and morning intentions on the go.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+         <%# Using a placeholder for now, would be better with a generate_image %>
+         <div class="glass-card p-2 shadow-lg">
+           <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" alt="Journaling experience" class="img-fluid rounded-4 shadow">
+         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="h1 fw-bold">Choose your plan</h2>
+      <p class="text-muted">Always free for basic journaling. Upgrade for deeper insights.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="card pricing-card">
+          <h5 class="fw-bold text-muted mb-3">Basic</h5>
+          <h2 class="display-4 fw-bold mb-4">Free</h2>
+          <ul class="list-unstyled mb-5">
+            <li class="mb-3 text-muted"><i class="fas fa-check text-success me-2"></i> Unlimited Entries</li>
+            <li class="mb-3 text-muted"><i class="fas fa-check text-success me-2"></i> Identity Assessment</li>
+            <li class="mb-3 text-muted"><i class="fas fa-check text-success me-2"></i> Basic Habits</li>
+          </ul>
+          <%= link_to "Current Plan", "#", class: "btn btn-outline-dark rounded-pill w-100 disabled" %>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card pricing-card popular">
+          <div class="position-absolute top-0 start-50 translate-middle">
+            <span class="badge bg-primary text-white rounded-pill px-3 py-2 border border-2 border-white">MOST POPULAR</span>
+          </div>
+          <h5 class="fw-bold text-primary mb-3">Pearl Pro</h5>
+          <h2 class="display-4 fw-bold mb-4">$9.99<span class="fs-6 text-muted fw-normal">/mo</span></h2>
+          <ul class="list-unstyled mb-5">
+            <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Everything in Basic</li>
+            <li class="mb-3"><i class="fas fa-check text-success me-2"></i> **AI Pattern Analysis**</li>
+            <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Custom Prompt Rotations</li>
+            <li class="mb-3"><i class="fas fa-check text-success me-2"></i> Unlimited Goals</li>
+          </ul>
+          <%= link_to "Go Pro", "#", class: "btn btn-primary rounded-pill w-100 py-3 shadow" %>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card pricing-card">
+          <h5 class="fw-bold text-muted mb-3">Visionary</h5>
+          <h2 class="display-4 fw-bold mb-4">$24.99<span class="fs-6 text-muted fw-normal">/mo</span></h2>
+          <ul class="list-unstyled mb-5 text-start ps-lg-4">
+            <li class="mb-3 text-muted"><i class="fas fa-check text-success me-2"></i> Deep Spiritual Insights</li>
+            <li class="mb-3 text-muted"><i class="fas fa-check text-success me-2"></i> 1-on-1 Growth Reports</li>
+            <li class="mb-3 text-muted"><i class="fas fa-check text-success me-2"></i> Early Access Features</li>
+          </ul>
+          <%= link_to "Contact Sales", "#", class: "btn btn-outline-dark rounded-pill w-100" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-5 text-center mt-5 mb-5 bg-dark text-white rounded-5 shadow-lg">
+  <div class="container py-5">
+    <h2 class="display-4 fw-bold mb-4">Start your journey today</h2>
+    <p class="lead mb-5 opacity-75">Journaling is a proven way to completely change your life. Start now.</p>
+    <%= link_to "Join Pearls Journal", new_registration_path, class: "btn btn-light btn-lg rounded-pill px-5 py-3 fw-bold text-primary" %>
+  </div>
+</section>

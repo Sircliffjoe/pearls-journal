@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  week_start_date: 2026-04-03
+  patterns_noticed: MyText
+  repeated_challenges: MyText
+  improvements: MyText
+  needs_attention: MyText
+  discipline_score: 1
+  clarity_score: 1
+  emotional_score: 1
+  spiritual_score: 1
+  next_week_focus: MyText
+
+two:
+  user: two
+  week_start_date: 2026-04-03
+  patterns_noticed: MyText
+  repeated_challenges: MyText
+  improvements: MyText
+  needs_attention: MyText
+  discipline_score: 1
+  clarity_score: 1
+  emotional_score: 1
+  spiritual_score: 1
+  next_week_focus: MyText

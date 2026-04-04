@@ -1,0 +1,50 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-9">
+      <div class="card border-0 shadow-lg rounded-4 p-5">
+        <div class="text-center mb-5">
+          <h1 class="h2 fw-bold">Monthly Reflection</h1>
+          <p class="text-muted">Month of <%= @monthly_reflection.month_date.strftime("%B %Y") %></p>
+        </div>
+
+        <%= form_with model: @monthly_reflection, local: true do |f| %>
+          <%= f.hidden_field :month_date %>
+
+          <div class="row g-4 mb-5">
+            <div class="col-md-6">
+              <div class="p-4 bg-light rounded-4 h-100">
+                <%= f.label :starting_state, "Who was I at the start of this month?", class: "form-label fw-bold mb-3" %>
+                <%= f.text_area :starting_state, class: "form-control border-0 bg-white rounded-3", rows: 4 %>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="p-4 bg-primary-subtle rounded-4 h-100">
+                <%= f.label :current_state, "Who am I becoming now?", class: "form-label fw-bold mb-3 text-primary" %>
+                <%= f.text_area :current_state, class: "form-control border-0 bg-white rounded-3", rows: 4 %>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :biggest_lesson, "What was my biggest lesson learned?", class: "form-label fw-bold" %>
+            <%= f.text_area :biggest_lesson, class: "form-control border-0 bg-light rounded-3", rows: 3 %>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :proud_of, "What am I most proud of this month?", class: "form-label fw-bold" %>
+            <%= f.text_area :proud_of, class: "form-control border-0 bg-light rounded-3", rows: 2 %>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :next_month_change, "What must change next month?", class: "form-label fw-bold" %>
+            <%= f.text_area :next_month_change, class: "form-control border-0 bg-light rounded-3", rows: 2 %>
+          </div>
+
+          <div class="d-grid mt-5">
+            <%= f.submit "Complete Monthly Reflection", class: "btn btn-primary btn-lg rounded-pill py-3 fw-bold border-0 shadow-sm" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

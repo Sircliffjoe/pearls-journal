@@ -1,0 +1,50 @@
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card border-0 shadow-lg rounded-4 p-5">
+        <div class="mb-4 text-center">
+          <h1 class="h2 fw-bold mb-1">Evening Reflection</h1>
+          <p class="text-muted"><%= @journal_entry.entry_date.strftime("%A, %B %d") %></p>
+        </div>
+
+        <%= form_with model: @journal_entry, local: true do |f| %>
+          <div class="mb-5 p-4 bg-primary-subtle rounded-4">
+            <h4 class="h6 fw-bold text-uppercase text-primary mb-3">Daily Prompt</h4>
+            <p class="lead fw-bold mb-3">"<%= @journal_entry.prompt_template.prompt_text %>"</p>
+            <%= f.text_area :prompt_response, class: "form-control border-0 bg-white rounded-3", rows: 4, placeholder: "Type your reflection here...", required: true %>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6 mb-3">
+              <%= f.label :wins, "What did I do well?", class: "form-label fw-bold" %>
+              <%= f.text_area :wins, class: "form-control border-0 bg-light rounded-3", rows: 3 %>
+            </div>
+            <div class="col-md-6 mb-3">
+              <%= f.label :shortcomings, "Where did I fall short?", class: "form-label fw-bold" %>
+              <%= f.text_area :shortcomings, class: "form-control border-0 bg-light rounded-3", rows: 3 %>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <%= f.label :why_it_happened, "Why did that happen?", class: "form-label fw-bold" %>
+            <%= f.text_area :why_it_happened, class: "form-control border-0 bg-light rounded-3", rows: 2, placeholder: "Reflect on the root cause..." %>
+          </div>
+
+          <div class="mb-5">
+            <%= f.label :emotional_state, "How did I feel today?", class: :form_label %><br>
+            <div class="btn-group w-100" role="group">
+              <% ["Happy", "Calm", "Stressed", "Confused", "Tired", "Hopeful"].each do |mood| %>
+                <input type="radio" class="btn-check" name="journal_entry[emotional_state]" id="mood_<%= mood %>" value="<%= mood %>" <%= 'checked' if @journal_entry.emotional_state == mood %>>
+                <label class="btn btn-outline-primary" for="mood_<%= mood %>"><%= mood %></label>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <%= f.submit "Complete Reflection", class: "btn btn-primary btn-lg rounded-pill py-3 fw-bold border-0 shadow-sm" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

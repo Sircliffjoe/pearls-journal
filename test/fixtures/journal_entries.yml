@@ -1,0 +1,39 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  entry_date: 2026-04-03
+  morning_intention: MyText
+  top_priority_1: MyString
+  top_priority_2: MyString
+  top_priority_3: MyString
+  key_habit: MyString
+  mindset: MyString
+  evening_reflection: MyText
+  wins: MyText
+  shortcomings: MyText
+  why_it_happened: MyText
+  emotional_state: MyString
+  prompt_template: one
+  prompt_response: MyText
+  completion_status: MyString
+  ai_processed_at: 2026-04-03 16:05:38
+
+two:
+  user: two
+  entry_date: 2026-04-03
+  morning_intention: MyText
+  top_priority_1: MyString
+  top_priority_2: MyString
+  top_priority_3: MyString
+  key_habit: MyString
+  mindset: MyString
+  evening_reflection: MyText
+  wins: MyText
+  shortcomings: MyText
+  why_it_happened: MyText
+  emotional_state: MyString
+  prompt_template: two
+  prompt_response: MyText
+  completion_status: MyString
+  ai_processed_at: 2026-04-03 16:05:38

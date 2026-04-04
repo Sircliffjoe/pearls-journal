@@ -1,0 +1,2 @@
+module MonthlyReflectionsHelper
+end

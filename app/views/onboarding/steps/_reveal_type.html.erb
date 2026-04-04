@@ -1,0 +1,32 @@
+<div class="p-5 text-center">
+  <div class="mb-4">
+    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">Step 4 of 5</span>
+    <h2 class="fw-bold">Your Identity Type: <span class="text-primary"><%= @profile.primary_type %></span></h2>
+  </div>
+
+  <div class="my-5">
+    <% case @profile.primary_type %>
+    <% when 'Dreamer' %>
+      <div class="display-1 mb-3">✨</div>
+      <p class="lead">You have big ideas and an inspired vision, but you sometimes struggle with consistent execution.</p>
+    <% when 'Fighter' %>
+      <div class="display-1 mb-3">🛡️</div>
+      <p class="lead">You are resilient and hardworking, but the pressure and distractions of life can disrupt your consistency.</p>
+    <% when 'Seeker' %>
+      <div class="display-1 mb-3">🕯️</div>
+      <p class="lead">You value depth and spiritual alignment, seeking meaning in every action you take.</p>
+    <% else %>
+      <div class="display-1 mb-3">🌊</div>
+      <p class="lead">You are currently in a season of transition, needing more structure and a clearer sense of direction.</p>
+    <% end %>
+  </div>
+
+  <div class="p-4 bg-light rounded-4 mb-5 text-start">
+    <h4 class="h6 fw-bold text-uppercase mb-3">Growth Path</h4>
+    <p class="mb-0">Based on your <strong><%= @profile.primary_type %></strong> profile, we'll suggest habits and prompts to help you build <%= @profile.primary_type == 'Dreamer' ? 'discipline' : 'clarity' %>.</p>
+  </div>
+
+  <div class="d-grid mt-5">
+    <%= button_to "Set Initial Goals", onboarding_path(step: 'reveal_type'), method: :patch, class: "btn btn-primary btn-lg py-3 fw-bold rounded-pill border-0 shadow-sm" %>
+  </div>
+</div>

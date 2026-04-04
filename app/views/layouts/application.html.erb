@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Pearls Journal" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Pearls Journal">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top py-3">
+      <div class="container">
+        <%= link_to root_path, class: "navbar-brand d-flex align-items-center gap-2" do %>
+          <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+            <i class="fas fa-feather-alt text-white fs-6"></i>
+          </div>
+          <span class="fw-bold fs-4 tracking-tight">Pearls Journal</span>
+        <% end %>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center gap-lg-3">
+            <li class="nav-item"><%= link_to "Features", features_static_pages_path, class: "nav-link px-3 fw-medium" %></li>
+            <li class="nav-item"><%= link_to "Pricing", pricing_static_pages_path, class: "nav-link px-3 fw-medium" %></li>
+            
+            <% if authenticated? %>
+              <li class="nav-item">
+                <a href="#" class="nav-link px-3 fw-medium text-accent">
+                  <i class="fas fa-qrcode me-1"></i> Scan
+                </a>
+              </li>
+              <li class="nav-item"><%= link_to "Dashboard", dashboard_path, class: "nav-link px-3 fw-medium" %></li>
+              <li class="nav-item">
+                <%= button_to session_path, method: :delete, class: "btn btn-outline-danger rounded-pill px-4 ms-lg-2" do %>
+                  Sign Out
+                <% end %>
+              </li>
+            <% else %>
+              <li class="nav-item"><%= link_to "Sign In", new_session_path, class: "nav-link px-3 fw-medium" %></li>
+              <li class="nav-item">
+                <%= link_to "Get Started", new_registration_path, class: "btn btn-primary rounded-pill px-4 ms-lg-2" %>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-4">
+      <% flash.each do |type, message| %>
+        <div class="alert alert-<%= type == 'notice' ? 'success' : 'danger' %> alert-dismissible fade show" role="alert">
+          <%= message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+    <footer class="footer mt-auto">
+      <div class="container">
+        <div class="row g-4 mb-5">
+          <div class="col-lg-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 24px; height: 24px;">
+                <i class="fas fa-feather-alt text-white fs-6" style="font-size: 10px !important;"></i>
+              </div>
+              <span class="fw-bold fs-5 tracking-tight">Pearls Journal</span>
+            </div>
+            <p class="text-muted small">
+              The guided personal growth platform for the next generation. 
+              Reflect, grow, and achieve your vision with AI-powered insights.
+            </p>
+            <div class="d-flex gap-3 mt-4">
+              <a href="#" class="text-muted"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="text-muted"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="text-muted"><i class="fab fa-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-6 col-lg-2 ms-lg-auto">
+            <h6 class="footer-title">Product</h6>
+            <%= link_to "Features", features_static_pages_path, class: "footer-link" %>
+            <%= link_to "Pricing", pricing_static_pages_path, class: "footer-link" %>
+            <%= link_to "Journaling", journal_entries_path, class: "footer-link" %>
+            <%= link_to "Habit Tracking", habits_path, class: "footer-link" %>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h6 class="footer-title">Company</h6>
+            <%= link_to "About Us", about_static_pages_path, class: "footer-link" %>
+            <%= link_to "Blog", "#", class: "footer-link" %>
+            <%= link_to "Careers", "#", class: "footer-link" %>
+            <%= link_to "Contact", contact_static_pages_path, class: "footer-link" %>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="footer-title">Legal</h6>
+            <%= link_to "Privacy Policy", "#", class: "footer-link" %>
+            <%= link_to "Terms of Service", "#", class: "footer-link" %>
+            <%= link_to "Cookie Policy", "#", class: "footer-link" %>
+          </div>
+        </div>
+        <div class="border-top pt-4 text-center">
+          <p class="text-muted small mb-0">&copy; <%= Time.current.year %> Pearls Journal. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

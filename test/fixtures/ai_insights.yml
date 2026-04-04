@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  journal_entry: one
+  insight_type: MyString
+  summary: MyText
+  emotional_tone: MyString
+  recurring_pattern: MyString
+  suggestion: MyText
+  next_prompt: MyText
+  provider_name: MyString
+  ai_model_name: MyString
+  status: MyString
+
+two:
+  user: two
+  journal_entry: two
+  insight_type: MyString
+  summary: MyText
+  emotional_tone: MyString
+  recurring_pattern: MyString
+  suggestion: MyText
+  next_prompt: MyText
+  provider_name: MyString
+  ai_model_name: MyString
+  status: MyString

@@ -1,0 +1,127 @@
+/*
+ * Pearls Journal - Premium Design System
+ */
+
+// Fonts
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700&display=swap');
+
+// Design Tokens (Pearls Concept Palette)
+$primary: #1A3A3A; // Deep Teal
+$primary-dark: #0F2A2A;
+$secondary: #FCF9F2; // Ivory / Cream
+$accent: #D4AF37; // Warm Gold
+$success: #10b981; // Emerald
+$info: #3b82f6; // Blue
+$dark: #2D2D2D; // Charcoal
+$muted: #64748b; // Slate 500
+$light: #FCF9F2; // Match Ivory for light surfaces
+$white: #ffffff;
+$pearl-rose: #E8B4B8;
+
+$font-family-sans-serif: 'Inter', system-ui, -apple-system, sans-serif;
+$font-family-heading: 'Outfit', sans-serif;
+
+$body-bg: $light;
+$body-color: $dark;
+
+$card-border-radius: 1.25rem;
+$card-box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$card-border-width: 0;
+
+// Bootstrap Integration
+@import "bootstrap";
+@import "font-awesome";
+
+body {
+  font-family: $font-family-sans-serif;
+  background-color: $body-bg;
+  color: $body-color;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-family-heading;
+  font-weight: 600;
+  color: $dark;
+}
+
+.btn-primary {
+  background-color: $primary;
+  border-color: $primary;
+  padding: 0.6rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $primary-dark;
+    border-color: $primary-dark;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba($primary, 0.25);
+  }
+}
+
+.card {
+  border: $card-border-width;
+  border-radius: $card-border-radius;
+  box-shadow: $card-box-shadow;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+}
+
+// Custom Glassmorphism
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: $card-border-radius;
+}
+
+// Hero Section Styles
+.hero-gradient {
+  background: radial-gradient(circle at top right, rgba($primary, 0.05), transparent),
+    radial-gradient(circle at bottom left, rgba($secondary, 0.05), transparent);
+}
+
+// Navbar Premium
+.navbar {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(12px);
+}
+
+// Footer Styles
+.footer {
+  background-color: $white;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 4rem 0 2rem;
+
+  .footer-title {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: $dark;
+  }
+
+  .footer-link {
+    color: $muted;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.75rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+}
+
+// Import existing home styles or merge them
+@import "home";

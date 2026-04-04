@@ -1,0 +1,14 @@
+<div class="p-5 text-center">
+  <div class="mb-4">
+    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">Step 1 of 5</span>
+    <h2 class="display-5 fw-bold">Welcome to Pearls Journal</h2>
+  </div>
+  
+  <p class="lead text-muted mb-5">
+    We're so glad you're here. Pearls Journal is a space for you to grow, reflect, and discover who you are becoming. Let's start by getting to know you better.
+  </p>
+
+  <div class="d-grid shadow-sm rounded-pill overflow-hidden">
+    <%= button_to "Let's Get Started", onboarding_path(step: 'welcome'), method: :patch, class: "btn btn-primary btn-lg py-3 fw-bold border-0" %>
+  </div>
+</div>

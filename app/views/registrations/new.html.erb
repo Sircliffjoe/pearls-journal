@@ -1,0 +1,62 @@
+<div class="row g-0 vh-100 mt-n4 mx-n4">
+  <!-- Left Side: Inspiration (Flipped for variety) -->
+  <div class="col-lg-6 d-none d-lg-block">
+    <div class="h-100 w-100 position-relative">
+      <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80" alt="Inspiration" class="h-100 w-100 object-fit-cover">
+      <div class="position-absolute bottom-0 start-0 p-5 w-100 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.7));">
+        <blockquote class="blockquote mb-0">
+          <p class="display-6 fw-bold mb-3">"The journey of a thousand miles begins with a single step."</p>
+          <footer class="blockquote-footer text-white opacity-75">Lao Tzu</footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Form -->
+  <div class="col-lg-6 d-flex align-items-center justify-content-center bg-white p-5">
+    <div class="w-100" style="max-width: 440px;">
+      <div class="text-center mb-5">
+        <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 48px; height: 48px;">
+          <i class="fas fa-seedling text-white fs-4"></i>
+        </div>
+        <h2 class="fw-bold">Start your journey</h2>
+        <p class="text-muted">Join Pearls Journal today and start growing.</p>
+      </div>
+
+      <% if flash[:alert] %>
+        <div class="alert alert-danger border-0 shadow-sm mb-4">
+          <%= flash[:alert] %>
+        </div>
+      <% end %>
+
+      <%= form_with model: @user, url: registration_path, class: "needs-validation" do |form| %>
+        <div class="mb-3">
+          <%= form.label :full_name, "Full Name", class: "form-label fw-bold small text-uppercase tracking-wider" %>
+          <%= form.text_field :full_name, required: true, class: "form-control form-control-lg border-0 bg-light rounded-3 px-4", placeholder: "Alex Thorne" %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :email_address, "Email Address", class: "form-label fw-bold small text-uppercase tracking-wider" %>
+          <%= form.email_field :email_address, required: true, class: "form-control form-control-lg border-0 bg-light rounded-3 px-4", placeholder: "name@example.com" %>
+        </div>
+
+        <div class="mb-4">
+          <%= form.label :password, "Choose Password", class: "form-label fw-bold small text-uppercase tracking-wider" %>
+          <%= form.password_field :password, required: true, class: "form-control form-control-lg border-0 bg-light rounded-3 px-4", placeholder: "••••••••", maxlength: 72 %>
+        </div>
+
+        <%= form.submit "Create Free Account", class: "btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm mb-4" %>
+
+        <p class="text-center text-muted small px-lg-4">
+          By signing up, you agree to our 
+          <a href="#" class="text-decoration-none">Terms of Service</a> and 
+          <a href="#" class="text-decoration-none">Privacy Policy</a>.
+        </p>
+
+        <p class="text-center text-muted small mt-4">
+          Already have an account? <%= link_to "Sign in here", new_session_path, class: "fw-bold text-decoration-none" %>
+        </p>
+      <% end %>
+    </div>
+  </div>
+</div>

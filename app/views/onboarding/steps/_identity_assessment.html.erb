@@ -1,0 +1,29 @@
+<div class="p-5">
+  <div class="mb-4">
+    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-3">Step 3 of 5</span>
+    <h2 class="fw-bold">Identity Assessment</h2>
+    <p class="text-muted">Take a moment to reflect on these questions. There are no wrong answers.</p>
+  </div>
+
+  <%= form_with url: onboarding_path(step: 'identity_assessment'), method: :patch, data: { turbo_frame: "onboarding_content" } do |f| %>
+    <% @questions.each do |question| %>
+      <div class="mb-5">
+        <label class="form-label fw-bold mb-3 d-block"><%= question.prompt %></label>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="small text-muted">Strongly Disagree</span>
+          <div class="btn-group" role="group">
+            <% (1..5).each do |score| %>
+              <input type="radio" class="btn-check" name="responses[<%= question.id %>]" id="q<%= question.id %>_<%= score %>" value="<%= score %>" required>
+              <label class="btn btn-outline-primary px-3 px-md-4" for="q<%= question.id %>_<%= score %>"><%= score %></label>
+            <% end %>
+          </div>
+          <span class="small text-muted">Strongly Agree</span>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="d-grid mt-5">
+      <%= f.submit "Reveal My Type", class: "btn btn-primary btn-lg py-3 fw-bold rounded-pill border-0 shadow-sm" %>
+    </div>
+  <% end %>
+</div>
